@@ -25,6 +25,19 @@ pub struct Segment {
     pub point_2: Point,
 }
 
+/// Represents the possible intersections
+/// between two curves.
+pub enum Intersections {
+    /// The curves do not intersect.
+    None,
+    /// The curves intersect at one point.
+    One(Point),
+    /// The curves intersect at two points.
+    Two(Point, Point),
+    /// The curves coincide and share all points.
+    Infinite,
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
