@@ -6,7 +6,6 @@ use super::analytic::Point;
 /// its position in constuction order.
 pub struct ConstructionIdx(usize);
 
-/// TODO: Consider `Branch` for `which`.
 /// TODO: Consider using NaturalNumber.
 
 // /// Represents a step in a geometric construction.
