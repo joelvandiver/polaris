@@ -34,7 +34,7 @@ pub struct Idx<S> {
     sort: PhantomData<S>,
 }
 
-pub enum Branch {
+pub enum Intersection {
     First,
     Second,
 }
@@ -47,11 +47,11 @@ pub enum PointStep {
     LineCircle {
         line: Idx<LineStep>,
         circle: Idx<CircleStep>,
-        branch: Branch,
+        branch: Intersection,
     },
     CircleCircle {
         circles: [Idx<CircleStep>; 2],
-        branch: Branch,
+        branch: Intersection,
     },
 }
 
@@ -119,7 +119,7 @@ mod tests {
         });
         let c = construction.point(PointStep::CircleCircle {
             circles: [ca, cb],
-            branch: Branch::First,
+            branch: Intersection::First,
         });
 
         assert_eq!(c.index, 4);
