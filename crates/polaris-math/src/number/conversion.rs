@@ -53,7 +53,9 @@ impl TryFrom<WholeNumber> for Integer {
         let w = w.get();
         let m = i64::MAX as u64;
         if w > m {
-            return Err(format!("The whole number is outside of the supported range for a positive integer: {w}"));
+            return Err(format!(
+                "The whole number is outside of the supported range for a positive integer: {w}"
+            ));
         }
         Ok(Integer::new(w as i64))
     }
@@ -100,7 +102,7 @@ mod tests {
             }
         }
     }
-    
+
     mod integer_to_natural {
         use super::*;
 
@@ -154,7 +156,7 @@ mod tests {
             }
         }
     }
-    
+
     mod whole_to_integer {
         use super::*;
 

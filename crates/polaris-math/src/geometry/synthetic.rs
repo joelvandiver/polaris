@@ -2,38 +2,18 @@ use std::marker::PhantomData;
 
 use super::analytic::Point;
 
-/// Identifies an object in a scene by
-/// its position in constuction order.
-pub struct ConstructionIdx(usize);
-
-/// TODO: Consider using NaturalNumber.
-
-// /// Represents a step in a geometric construction.
-// /// Objects refer to earlier objects by id.
-// /// Only points hold coordinates.
-// pub enum Construction {
-//     Point(Point),
-//     Line {
-//         through: [ConstructionIdx; 2],
-//     },
-//     Circle {
-//         center: ConstructionIdx,
-//         through: ConstructionIdx,
-//     },
-//     Intersection {
-//         of: [ConstructionIdx; 2],
-//         /// Constructions can intersect multiple times;
-//         /// `which` reprsents which one.
-//         which: usize,
-//     },
-// }
-
+/// Represents the typed id of the construction object.
+///
+/// `PhantomData` provides well-typed semantics for each construction object.
 pub struct Idx<S> {
     index: usize,
     sort: PhantomData<S>,
 }
 
-pub enum Intersection {
+/// Represents the possible intersections with a circle.
+/// The intersections with the circle will be decided from left to right.
+/// When the 2 points coincide, then it is a tangential intersection.
+pub enum CircleIntersection {
     First,
     Second,
 }
@@ -46,11 +26,11 @@ pub enum PointStep {
     LineCircle {
         line: Idx<LineStep>,
         circle: Idx<CircleStep>,
-        branch: Intersection,
+        branch: CircleIntersection,
     },
     CircleCircle {
         circles: [Idx<CircleStep>; 2],
-        branch: Intersection,
+        branch: CircleIntersection,
     },
 }
 
@@ -118,7 +98,7 @@ mod tests {
         });
         let c = construction.point(PointStep::CircleCircle {
             circles: [ca, cb],
-            branch: Intersection::First,
+            branch: CircleIntersection::First,
         });
 
         assert_eq!(c.index, 4);
